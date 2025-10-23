@@ -53,7 +53,10 @@ class FoodCardScreen extends StatelessWidget {
                         ),
                         const SizedBox(height: 8),
                         // Add to cart button
-                        FoodCardActions(itemName: item.itemName),
+                        FoodCardActions(
+                          itemName: item.itemName,
+                          menuItem: item,
+                        ),
                         const SizedBox(height: 24),
                       ],
                     ),

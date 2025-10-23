@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'core/theme/app_theme.dart';
+import 'data/services/user_session_service.dart';
 import 'presentation/features/Launch/view/splash_screen.dart';
 
-void main() {
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  
-  
+  await UserSessionService.initialize();
 
   runApp(const MyApp());
 }

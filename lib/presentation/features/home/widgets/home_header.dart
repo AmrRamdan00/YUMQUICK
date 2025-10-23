@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../../../../core/constants/app_assets.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../data/services/drawer_service.dart';
+import '../../Drawer/Cart/widgets/cart_badge_widget.dart';
 import 'header_iconButton.dart';
 import 'header_search_bar.dart';
 
@@ -25,6 +27,8 @@ class _HomeHeaderState extends State<HomeHeader> {
     // TODO: Implement search logic here
     print('Search query: $value');
   }
+
+  // Drawer methods now handled by DrawerService
 
   @override
   Widget build(BuildContext context) {
@@ -78,10 +82,9 @@ class _HomeHeaderState extends State<HomeHeader> {
     return Row(
       children: [
         HeaderIconButton(
-          icon: SvgPicture.asset(AppAssets.cartIcon, width: 34, height: 34),
+          icon: const CartBadgeWidget(iconWidth: 34, iconHeight: 34),
           onTap: () {
-            // TODO: Handle cart tap
-            print('Cart tapped');
+            DrawerService.openCartDrawer(context);
           },
         ),
         const SizedBox(width: 7),
@@ -92,16 +95,14 @@ class _HomeHeaderState extends State<HomeHeader> {
             height: 34,
           ),
           onTap: () {
-            // TODO: Handle notification tap
-            print('Notification tapped');
+            DrawerService.openNotificationDrawer(context);
           },
         ),
         const SizedBox(width: 7),
         HeaderIconButton(
           icon: SvgPicture.asset(AppAssets.profileIcon, width: 34, height: 34),
           onTap: () {
-            // TODO: Handle profile tap
-            print('Profile tapped');
+            DrawerService.openProfileDrawer(context);
           },
         ),
       ],

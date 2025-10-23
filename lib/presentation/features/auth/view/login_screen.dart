@@ -5,6 +5,7 @@ import '../../../../core/theme/text_style_config.dart';
 import '../../../../core/validation/email_validation.dart';
 import '../../../../core/validation/password_validation.dart';
 import '../../../../data/repository/restaurant_repository.dart';
+import '../../../../data/services/user_session_service.dart';
 import '../widgets/auth_widgets.dart';
 import 'set_password_screen.dart';
 import 'signup_screen.dart';
@@ -39,10 +40,13 @@ class _LoginScreenState extends State<LoginScreen> {
 
       try {
         // Call the API to authenticate user
-        await _repository.getUserCode(
+        final user = await _repository.getUserCode(
           _emailController.text.trim(),
           _passwordController.text.trim(),
         );
+
+        // Store the user session
+        await UserSessionService.setCurrentUser(user);
 
         setState(() {
           _isLoading = false;

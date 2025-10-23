@@ -3,6 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../../../../../core/theme/app_colors.dart';
 import '../../../../../core/theme/app_theme.dart';
 import '../../../../../core/constants/app_assets.dart';
+import '../../../Drawer/Cart/widgets/cart_badge_widget.dart';
 
 class MenuHeader extends StatelessWidget {
   final String title;
@@ -58,7 +59,7 @@ class MenuHeader extends StatelessWidget {
                     onTap: onProfileTap,
                   ),
                   const SizedBox(width: 8),
-                  _buildIconButton(icon: AppAssets.cartIcon, onTap: onCartTap),
+                  _buildCartIconButton(onTap: onCartTap),
                   const SizedBox(width: 8),
                   _buildIconButton(
                     icon: AppAssets.notificationIcon,
@@ -123,6 +124,20 @@ class MenuHeader extends StatelessWidget {
           height: 20,
           colorFilter: const ColorFilter.mode(AppColors.grey, BlendMode.srcIn),
         ),
+      ),
+    );
+  }
+
+  Widget _buildCartIconButton({VoidCallback? onTap}) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.all(8),
+        decoration: BoxDecoration(
+          color: AppColors.lightGrey,
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: CartBadgeWidget(iconWidth: 20, iconHeight: 20, onTap: onTap),
       ),
     );
   }
