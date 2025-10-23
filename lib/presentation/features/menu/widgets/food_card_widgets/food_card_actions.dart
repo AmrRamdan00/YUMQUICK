@@ -2,13 +2,21 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../../../../../core/theme/app_colors.dart';
 import '../../../../../core/constants/app_assets.dart';
+import '../../../../../data/services/cart_service.dart';
+import '../../../../../data/models/menu_item_model.dart';
 import '../../../../widgets/app_button.dart';
 
 class FoodCardActions extends StatelessWidget {
   final VoidCallback? onAddToCart;
   final String itemName;
+  final MenuItemModel? menuItem;
 
-  const FoodCardActions({super.key, this.onAddToCart, required this.itemName});
+  const FoodCardActions({
+    super.key,
+    this.onAddToCart,
+    required this.itemName,
+    this.menuItem,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -43,12 +51,25 @@ class FoodCardActions extends StatelessWidget {
   }
 
   void _defaultAddToCart(BuildContext context) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        backgroundColor: AppColors.success,
-        content: Text('$itemName added to cart!'),
-        duration: const Duration(seconds: 2),
-      ),
-    );
+    if (menuItem != null) {
+      // Add item to cart using CartService
+      CartService().addItem(menuItem!);
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          backgroundColor: AppColors.success,
+          content: Text('$itemName added to cart!'),
+          duration: const Duration(seconds: 2),
+        ),
+      );
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          backgroundColor: AppColors.error,
+          content: Text('Unable to add item to cart'),
+          duration: Duration(seconds: 2),
+        ),
+      );
+    }
   }
 }

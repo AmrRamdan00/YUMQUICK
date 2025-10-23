@@ -6,6 +6,7 @@ import '../../presentation/features/menu/view/menu_screen.dart';
 import '../../presentation/features/favorites/view/favorites_screen.dart';
 import '../../presentation/features/orders/view/orders_screen.dart';
 import '../../presentation/features/support/view/support_screen.dart';
+import '../../presentation/features/Drawer/Cart/view/cart_drawer.dart';
 
 class MainNavigationScreen extends StatefulWidget {
   const MainNavigationScreen({super.key});
@@ -69,6 +70,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
     return Scaffold(
       backgroundColor: AppColors.white,
       body: IndexedStack(index: _currentIndex, children: _screens),
+      endDrawer: const CartDrawer(),
       bottomNavigationBar: Container(
         color: AppColors.white,
         child: AppNavigationBar(
